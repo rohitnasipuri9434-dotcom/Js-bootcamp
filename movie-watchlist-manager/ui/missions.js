@@ -21,9 +21,39 @@
 
   // Small fixed list used to check the list-based missions.
   const sample = () => [
-    { id: 1, title: "Beta", year: 2010, language: "English", director: "Ann", genres: ["Drama"], duration: 100, rating: 7, watched: true },
-    { id: 2, title: "Alpha", year: 2000, language: "Hindi", director: "Bob", genres: ["Drama", "Comedy"], duration: 50, rating: 9, watched: false },
-    { id: 3, title: "Gamma", year: 2020, language: "English", director: "Ann", genres: [], duration: 30, rating: null, watched: true },
+    {
+      id: 1,
+      title: "Beta",
+      year: 2010,
+      language: "English",
+      director: "Ann",
+      genres: ["Drama"],
+      duration: 100,
+      rating: 7,
+      watched: true,
+    },
+    {
+      id: 2,
+      title: "Alpha",
+      year: 2000,
+      language: "Hindi",
+      director: "Bob",
+      genres: ["Drama", "Comedy"],
+      duration: 50,
+      rating: 9,
+      watched: false,
+    },
+    {
+      id: 3,
+      title: "Gamma",
+      year: 2020,
+      language: "English",
+      director: "Ann",
+      genres: [],
+      duration: 30,
+      rating: null,
+      watched: true,
+    },
   ];
   const titles = (list) => list.map((m) => m.title).join();
 
