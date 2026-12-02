@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CineTrack — Movie Watchlist Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e5484d'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <!-- UI file. Interns do not need to edit this. -->
+  <header class="topbar" id="topbar">
+    <div class="brand">CINE<em>TRACK</em></div>
+    <nav id="tabs" aria-label="Main">
+      <button data-tab="library" class="active">Home</button>
+      <button data-tab="watchlist">My List <span id="watchCount" class="count">0</span></button>
+      <button data-tab="stats">Statistics</button>
+      <button data-tab="activity">Activity</button>
+    </nav>
+    <input id="search" type="search" placeholder="Search titles" aria-label="Search by title">
+    <button id="openAdd" class="btn">Add movie</button>
+    <button id="openBoard" class="btn ghost" aria-expanded="false">Sprint <span id="progress">0/10</span></button>
+  </header>
+
+  <aside class="sidebar" id="sidebar" aria-label="Sprint board">
+    <div class="side-head"><h2>Sprint board</h2><button class="btn ghost" id="closeBoard">Close</button></div>
+    <ol id="board"></ol>
+    <p class="hint">Save your file, then refresh the browser.</p>
+    <button class="btn ghost" id="replay">Replay unlock animations</button>
+  </aside>
+
+    <main>
+      <div id="mission" class="mission" aria-live="polite"></div>
+      <section id="studio" class="studio"></section>
+
+      <section id="library" class="view active">
+        <div id="hero" class="hero"></div>
+        <div id="banner" class="banner"></div>
+        <div id="ticker" class="ticker"></div>
+        <div class="filters">
+          <div id="genres" class="chips"></div>
+          <button id="recommend" class="btn">Recommend tonight</button>
+          <select id="sort" aria-label="Sort movies">
+            <option value="">Sort: default</option>
+            <option value="rating:desc">Rating: high to low</option>
+            <option value="rating:asc">Rating: low to high</option>
+            <option value="year:desc">Year: new to old</option>
+            <option value="year:asc">Year: old to new</option>
+            <option value="title:asc">Title: A to Z</option>
+          </select>
+        </div>
+        <div id="grid"></div>
+        <div id="collections"></div>
+        <div id="teaser"></div>
+      </section>
+
+      <section id="watchlist" class="view page">
+        <div class="toolbar">
+          <h1>My List</h1>
+          <button id="loadAll" class="btn">Load all details</button>
+        </div>
+        <div id="watchBody"></div>
+      </section>
+
+      <section id="stats" class="view page">
+        <h1>Statistics</h1>
+        <div id="tiles" class="tiles"></div>
+        <div class="columns">
+          <div class="panel"><h3>Movies by genre</h3><div id="genreBars"></div></div>
+          <div class="panel"><h3>Top rated in watchlist</h3><ol id="topList"></ol></div>
+        </div>
+      </section>
+
+      <section id="activity" class="view page">
+        <div class="toolbar">
+          <h1>Activity log</h1>
+          <button id="clearLog" class="btn">Clear</button>
+        </div>
+        <ul id="logList" class="log"></ul>
+      </section>
+    </main>
+
+  <dialog id="addDialog">
+    <form id="addForm" novalidate>
+      <h2>Add a movie</h2>
+      <label>Title <input name="title"></label>
+      <div class="row">
+        <label>Year <input name="year" type="number"></label>
+        <label>Duration (min) <input name="duration" type="number"></label>
+        <label>Rating (0–10) <input name="rating" type="number" step="0.1"></label>
+      </div>
+      <label>Genres (comma separated) <input name="genres" placeholder="Drama, Comedy"></label>
+      <ul id="formErrors" class="errors"></ul>
+      <div class="actions">
+        <button type="button" class="btn" data-close>Cancel</button>
+        <button class="btn primary">Save movie</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="detailDialog">
+    <button class="close" data-close aria-label="Close">✕</button>
+    <div id="detailBody"></div>
+  </dialog>
+
+  <div id="unlock" class="unlock" hidden></div>
+  <div id="toasts"></div>
+
+  <script src="src/data/movies.js"></script>
+  <script src="src/api/fakeMovieApi.js"></script>
+  <script src="src/models/movie.js"></script>
+  <script src="src/services/insightService.js"></script>
+  <script src="src/utils/formatters.js"></script>
+  <script src="src/utils/validators.js"></script>
+  <script src="src/services/watchlistService.js"></script>
+  <script src="src/services/searchService.js"></script>
+  <script src="src/services/statsService.js"></script>
+  <script src="src/utils/eventLogger.js"></script>
+  <script src="src/services/movieLoader.js"></script>
+  <script src="src/services/catalogueService.js"></script>
+  <script src="src/services/advancedService.js"></script>
+  <script src="ui/art.js"></script>
+  <script src="ui/missions.js"></script>
+  <script src="ui/app.js"></script>
+</body>
+</html>
